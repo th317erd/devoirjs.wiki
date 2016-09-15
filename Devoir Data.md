@@ -32,3 +32,161 @@
 >   Array of extracted properties. If the property wasn't found the array element will be 'undefined'.
 >
 > #### Description
+> This is not the same as <a href="Devoir+Utils#extract">devoir.utils.extract.</a> 		It extracts elements from an Array of Objects (not parts from a String).
+>
+> #### See Also
+
+> * <a href="Devoir+Data#toLookup">devoir.data.toLookup</a>
+>
+> #### Examples
+> ```javascript
+> var myParts = D.data.extract('id', [
+>  {
+>    id:'derp',
+>    field: 'derp'
+>  },
+>  {
+>    id:'dog',
+>    field: 'dog'
+>  },
+>  {
+>    id:'cat',
+>    field: 'cat'
+>  }
+> ], [
+>  {
+>    id:'another',
+>    field: 'another'
+>  },
+>  {
+>    id:'field',
+>    field: 'field'
+>  }
+> ]);
+> myParts === ['derp','dog','cat','another','field'];
+> ```
+>
+
+
+---
+
+### <a name="toLookup"></a>function devoir.data.toLookup(key, data)
+
+> #### Parameters
+> * **key** *(String)*<br>
+>   Key to match on all objects. If key is undefined or null, the index will be used instead.
+> * **data** *(Array)*<br>
+>   Array to create map from
+>
+> #### Return value
+> * **return** <i>(Object)</i><br>
+>   Each key in the object will be the value in the Array specified by 'key'
+>
+> #### Description
+> This takes an Array and returns a reference map for quick lookup.
+>
+> #### See Also
+
+> * <a href="Devoir+Data#extract">devoir.data.extract</a>
+>
+> #### Examples
+> ```javascript
+> var myMap = D.data.toLookup('id', [
+>  {
+>    id:'derp',
+>    field: 'derp'
+>  },
+>  {
+>    id:'dog',
+>    field: 'dog'
+>  },
+>  {
+>    id:'cat',
+>    field: 'cat'
+>  }
+> ]);
+> myMap === {
+>  'derp': {
+>    id:'derp',
+>    field: 'derp'
+>  },
+>  'dog': {
+>    id:'dog',
+>    field: 'dog'
+>  },
+>  'cat': {
+>    id:'cat',
+>    field: 'cat'
+>  }
+> };
+> ```
+>
+
+
+---
+
+### <a name="mergeKeys"></a>function devoir.data.mergeKeys([<i>objects...</i>])
+
+> #### Parameters
+> * **objects...** <i>(Object)</i><br>
+>   Optional. Object(s) to gather unique keys from
+>
+> #### Return value
+> * **return** <i>(Object)</i><br>
+>   An object where each key is a key in at least one of the objects passed in. 		The value for each key is the number of times that key was encountered.
+>
+> #### Description
+> Merge/Facet keys of all objects passed in
+>
+> #### Examples
+> ```javascript
+> var obj1 = {hello:'world',derp:'cool'}, obj2 = {hello:'dude',cool:'beans'};
+> $mn.data.mergeKeys(obj1, obj2); //= {hello:2,derp:1,cool:1}
+> ```
+>
+
+
+---
+
+### <a name="toArray"></a>function devoir.data.toArray([<i>keys</i>[, <i>args</i>]])
+
+> #### Parameters
+> * **keys** <i>(Boolean, Object)</i><br>
+>   Optional. If key is Boolean than it specifies if the result will be an array of keys (true), or an array of objects (false). Otherwise this is the first object to convert.
+> * **args** <i>(Object)</i><br>
+>   Optional. Objects to add to Array
+>
+> #### Return value
+> * **return** <i>(Array)</i><br>
+>   If 'keys' is false or an Object, than all array elements will be the properties of the supplied object(s). 		If 'keys' is true, than all array elements will be the keys of all the properties of the supplied object(s).
+>
+> #### Description
+> Convert Object(s) to an Array/Array of keys
+>
+> #### See Also
+
+> * <a href="Devoir+Data#extract">devoir.data.extract</a>
+> * <a href="Devoir+Data#toLookup">devoir.data.toLookup</a>
+>
+> #### Examples
+> ```javascript
+> var myArray = D.data.toArray(
+> {
+>   id:'derp',
+>   field: 'test',
+>   caption: 'Hello world!'
+> });
+> myArray === ['derp','test','Hello World!'];
+> myArray = myArray = D.data.toArray(true,
+> {
+>   id:'derp',
+>   field: 'test',
+>   caption: 'Hello world!'
+> });
+> myArray === ['id','field','caption'];
+> ```
+>
+
+
+---
+

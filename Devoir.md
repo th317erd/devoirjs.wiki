@@ -72,3 +72,9 @@
 >   False if walk was canceled (from callback). Undefined otherwise.
 >
 > #### Description
+> Callback for 'walk' function <a href="Devoir+Utils#walk">devoir.utils.walk</a>
+>
+
+
+---
+
