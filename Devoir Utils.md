@@ -128,29 +128,6 @@
 
 ---
 
-### <a name="walk.callback"></a>function devoir.utils.walk.callback(thisPath, value, key, data)
-
-> #### Parameters
-> * **thisPath** *(String)*<br>
->   full key path in dot notation (i.e. 'property.child.name')
-> * **value** *(Object)*<br>
->   Current property value
-> * **key** *(String)*<br>
->   Key name of current property
-> * **data** *(Object)*<br>
->   Current property parent object
->
-> #### Return value
-> * **return** <i>(Boolean, undefined)</i><br>
->   False if walk was canceled (from callback). Undefined otherwise.
->
-> #### Description
-> Callback for 'walk' function <a href="Devoir+Utils#walk">devoir.utils.walk</a>
->
-
-
----
-
 ### <a name="extract"></a>function devoir.utils.extract(str, regExp, index[, <i>defaultValue</i>[, <i>opts</i>]])
 
 > #### Parameters
