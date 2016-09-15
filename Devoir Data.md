@@ -2,6 +2,7 @@
 
 ### <a name="extend"></a>function devoir.data.extend([<i>flags</i>[, <i>args</i>]])
 
+> 
 > #### Parameters
 > * **flags** <i>(Object, Boolean, Number)</i><br>
 >   Optional. If a Boolean, specify if this is a deep copy. If an Object, will be considered the first of <b>args</b>. If a Number, this is a bitwise combination of flags. Flags include: D.data.extend.DEEP, D.data.extend.NO_OVERWRITE.
@@ -17,6 +18,7 @@
 
 ### <a name="extract"></a>function devoir.data.extract(key[, <i>args</i>])
 
+> 
 > #### Parameters
 > * **key** *(String)*<br>
 >   Key to extract from all objects
@@ -60,6 +62,7 @@
 
 ### <a name="toLookup"></a>function devoir.data.toLookup(key, data)
 
+> 
 > #### Parameters
 > * **key** *(String)*<br>
 >   Key to match on all objects. If key is undefined or null, the index will be used instead.
@@ -107,6 +110,7 @@
 
 ### <a name="mergeKeys"></a>function devoir.data.mergeKeys([<i>objects...</i>])
 
+> 
 > #### Parameters
 > * **objects...** <i>(Object)</i><br>
 >   Optional. Object(s) to gather unique keys from
@@ -126,6 +130,7 @@
 
 ### <a name="toArray"></a>function devoir.data.toArray([<i>keys</i>[, <i>args</i>]])
 
+> 
 > #### Parameters
 > * **keys** <i>(Boolean, Object)</i><br>
 >   Optional. If key is Boolean than it specifies if the result will be an array of keys (true), or an array of objects (false). Otherwise this is the first object to convert.

@@ -2,6 +2,7 @@
 
 ### <a name="prop"></a>function devoir.prop(node, cmd[, <i>args...</i>])
 
+> 
 > #### Parameters
 > * **node** *(Object)*<br>
 >   Object to get/set from
@@ -31,6 +32,7 @@
 
 ### <a name="clearObject"></a>function devoir.clearObject(obj)
 
+> 
 > #### Parameters
 > * **obj** *(Object)*<br>
 >   Object to "clear"
@@ -47,6 +49,7 @@
 
 ### <a name="extend"></a>function devoir.data.extend([<i>flags</i>[, <i>args</i>]])
 
+> 
 > #### Parameters
 > * **flags** <i>(Object, Boolean, Number)</i><br>
 >   Optional. If a Boolean, specify if this is a deep copy. If an Object, will be considered the first of <b>args</b>. If a Number, this is a bitwise combination of flags. Flags include: D.data.extend.DEEP, D.data.extend.NO_OVERWRITE.
@@ -62,6 +65,7 @@
 
 ### <a name="extract"></a>function devoir.data.extract(key[, <i>args</i>])
 
+> 
 > #### Parameters
 > * **key** *(String)*<br>
 >   Key to extract from all objects
@@ -105,6 +109,7 @@
 
 ### <a name="toLookup"></a>function devoir.data.toLookup(key, data)
 
+> 
 > #### Parameters
 > * **key** *(String)*<br>
 >   Key to match on all objects. If key is undefined or null, the index will be used instead.
@@ -152,6 +157,7 @@
 
 ### <a name="mergeKeys"></a>function devoir.data.mergeKeys([<i>objects...</i>])
 
+> 
 > #### Parameters
 > * **objects...** <i>(Object)</i><br>
 >   Optional. Object(s) to gather unique keys from
@@ -171,6 +177,7 @@
 
 ### <a name="toArray"></a>function devoir.data.toArray([<i>keys</i>[, <i>args</i>]])
 
+> 
 > #### Parameters
 > * **keys** <i>(Boolean, Object)</i><br>
 >   Optional. If key is Boolean than it specifies if the result will be an array of keys (true), or an array of objects (false). Otherwise this is the first object to convert.
@@ -204,6 +211,7 @@
 
 ### <a name="snapToGrid"></a>function devoir.utils.snapToGrid(num, segmentSize[, <i>func</i>])
 
+> 
 > #### Parameters
 > * **num** *(Number)*<br>
 >   Number to snap
@@ -222,6 +230,7 @@
 
 ### <a name="spliceStr"></a>function devoir.utils.spliceStr(str1, str2, index)
 
+> 
 > #### Parameters
 > * **str1** *(String)*<br>
 >   String to insert into
@@ -239,6 +248,7 @@
 
 ### <a name="instanceOf"></a>function devoir.utils.instanceOf(obj[, <i>types</i>])
 
+> 
 > #### Parameters
 > * **obj** *(Object)*<br>
 >   Object to check
@@ -254,6 +264,7 @@
 
 ### <a name="noe"></a>function devoir.utils.noe([<i>args</i>])
 
+> 
 > #### Parameters
 > * **args** <i>(Object, String, Array)</i><br>
 >   Optional. Arguments to check
@@ -267,6 +278,7 @@
 
 ### <a name="sizeOf"></a>function devoir.utils.sizeOf(obj)
 
+> 
 > #### Parameters
 > * **obj** *(Object, String, Array)*<br>
 >   Object, Array or String to report size on
@@ -280,6 +292,7 @@
 
 ### <a name="generateUUID"></a>function devoir.utils.generateUUID()
 
+> 
 
 > #### Return value
 > * **return** <i>(String)</i><br>
@@ -291,6 +304,7 @@
 
 ### <a name="walk"></a>function devoir.utils.walk(data, callback)
 
+> 
 > #### Parameters
 > * **data** *(Object)*<br>
 >   Object to walk
@@ -306,6 +320,7 @@
 
 ### <a name="extract"></a>function devoir.utils.extract(str, regExp, index[, <i>defaultValue</i>[, <i>opts</i>]])
 
+> 
 > #### Parameters
 > * **str** *(String)*<br>
 >   String to match against
@@ -329,6 +344,7 @@
 
 ### <a name="prettify"></a>function devoir.utils.prettify(tempStr, allWords)
 
+> 
 > #### Parameters
 > * **tempStr** *(String)*<br>
 >   String to modify
@@ -344,6 +360,7 @@
 
 ### <a name="flatten"></a>function devoir.utils.flatten(obj, maxDepth)
 
+> 
 > #### Parameters
 > * **obj** *(Object)*<br>
 >   Object to flatten
@@ -359,6 +376,7 @@
 
 ### <a name="enumerate"></a>function devoir.utils.enumerate(args, func)
 
+> 
 > #### Parameters
 > * **args** *(Array)*<br>
 >   Array object to enumerate
@@ -385,6 +403,7 @@
 
 ### <a name="average"></a>function devoir.utils.average([<i>args...</i>])
 
+> 
 > #### Parameters
 > * **args...** <i>(Number)</i><br>
 >   Optional. Argument list as numbers
@@ -398,6 +417,7 @@
 
 ### <a name="smallest"></a>function devoir.utils.smallest([<i>args...</i>])
 
+> 
 > #### Parameters
 > * **args...** <i>(Number)</i><br>
 >   Optional. Argument list as numbers / comparitive values
@@ -411,6 +431,7 @@
 
 ### <a name="largest"></a>function devoir.utils.largest([<i>args...</i>])
 
+> 
 > #### Parameters
 > * **args...** <i>(Number)</i><br>
 >   Optional. Argument list as numbers / comparitive values
@@ -424,6 +445,7 @@
 
 ### <a name="trim"></a>function devoir.utils.trim(tempStr[, <i>startRE</i>[, <i>endRE</i>]])
 
+> 
 > #### Parameters
 > * **tempStr** *(String)*<br>
 >   String to trim'
@@ -449,6 +471,7 @@
 
 ### <a name="ifAny"></a>function devoir.utils.ifAny(testArray[, <i>args...</i>])
 
+> 
 > #### Parameters
 > * **testArray** *(Array, Object)*<br>
 >   Array/Object to compare each element
@@ -464,6 +487,7 @@
 
 ### <a name="compare"></a>function devoir.utils.compare(strA, strB, dontMatchLength)
 
+> 
 > #### Parameters
 > * **strA** *(String)*<br>
 >   First string to compare
