@@ -1,6 +1,6 @@
 ## <a name="data"></a>devoir.data
 
-### <a name="prop"></a>functiondevoir.prop(node, cmd[, <i>args...</i>])
+### <a name="prop"></a>function devoir.prop(node, cmd[, <i>args...</i>])
 
 > #### Parameters
 > * **node** *(Object)*<br>
@@ -29,7 +29,7 @@
 
 ---
 
-### <a name="clearObject"></a>functiondevoir.clearObject(obj)
+### <a name="clearObject"></a>function devoir.clearObject(obj)
 
 > #### Parameters
 > * **obj** *(Object)*<br>
