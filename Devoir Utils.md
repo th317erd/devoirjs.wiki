@@ -1,4 +1,4 @@
-## <a name="utils"></a>devoir.utils
+## <a name="utils"></a>Namespace devoir.utils
 
 ### <a name="snapToGrid"></a>function devoir.utils.snapToGrid(num, segmentSize[, <i>func</i>])
 
@@ -8,8 +8,8 @@
 > * **segmentSize** *(Number)*<br>
 >   Grid size to snap to
 > * **func** <i>(String)</i><br>
->   Optional. Math rounding function ("floor", "round", or "ceil")<br><br>
->   *Default value = "floor"*
+>   Optional. Math rounding function. Can be one of "floor", "round", or "ceil", or any function that takes a single Number as an argument and returns a Number<br><br>
+>   *Default value = "round"*
 >
 > #### Return value
 > * **return** <i>(Number)</i><br>
@@ -43,17 +43,17 @@
 
 ---
 
-### <a name="instanceOf"></a>function devoir.utils.instanceOf(obj[, <i>types</i>])
+### <a name="instanceOf"></a>function devoir.utils.instanceOf(obj, types...)
 
 > #### Parameters
 > * **obj** *(Object)*<br>
 >   Object to check
-> * **types** <i>(String, Type)</i><br>
->   Optional. Data type(s) to check against
+> * **types...** *(String, Constructor)*<br>
+>   Data type(s) to check against
 >
 > #### Return value
 > * **return** <i>(Boolean)</i><br>
->   True if object matches one of [types], false if not.
+>   True if object matches any one of *types*, false if not.
 >
 > #### Description
 > Check to see if object is any of the specified data types.
@@ -73,7 +73,10 @@
 >   True if all arguments are 'null or empty', false otherwise.
 >
 > #### Description
-> Check to see if an Object, Array, or String is empty, null or undefined. 		A string that is nothing but whitespace is considered empty.
+> Check to see if an Object, Array, or String is empty, null or undefined.
+> A string that is nothing but whitespace is considered empty. If the Object
+> is a Number, return true if it isNaN or !isFinite 
+> *
 >
 
 
@@ -83,27 +86,32 @@
 
 > #### Parameters
 > * **obj** *(Object, String, Array)*<br>
->   Object, Array or String to report size on
+>   Object, Array, or String to report size on
 >
 > #### Return value
 > * **return** <i>(Number)</i><br>
->   Size of object
+>   Size / length of object
 >
 > #### Description
-> Return the size of an Object, Array or String. If an Object is passed in the size returned is the number of keys.
+> Return the size of an Object, Array or String. Size is ascertained in the following manner:<br>
+> 1. If the object passed in has a "size" function, this will be called and the value returned will be the "size".
+> 2. If the object is an Array or a String, return the "length"
+> 3. If the object contains a "length" property, return that as the "size"
+> 4. If the object is an instance of Object, return the number of "keys" the plain object contains
+> 5. Otherwise return 0
 >
 
 
 ---
 
-### <a name="generateUUID"></a>function devoir.utils.generateUUID()
+### <a name="generateUID"></a>function devoir.utils.generateUID()
 
 > #### Return value
 > * **return** <i>(String)</i><br>
->   Returns 32 character UUID
+>   Returns 32 character UID
 >
 > #### Description
-> Generate a random UUID.
+> Generate a random UID (Unique ID).
 >
 
 
@@ -161,68 +169,81 @@
 > * **index** *(Number)*<br>
 >   Index into captures to return (starts at 1)
 > * **defaultValue** <i>(*)</i><br>
->   Optional. If match fails, return this value<br><br>
+>   Optional. If match fails, return this value instead<br><br>
 >   *Default value = undefined*
 > * **opts** <i>(String)</i><br>
->   Optional. Flags for RegExp, this only applies if 'regExp' argument is a String. See RegExp on MDN for flags.<br><br>
+>   Optional. Flags for RegExp, this only applies if *regExp* argument is a String. See RegExp on MDN for flags.<br><br>
 >   *Default value = "im"*
 >
 > #### Return value
 > * **return** <i>(String)</i><br>
->   Captured value at 'index', or 'defaultValue' on failure to capture
+>   Captured value at *index*, or *defaultValue* on failure to match
 >
 > #### Description
-> Extract part from regular expression match on string, or return default if not found.
+> Extract part from regular expression match on string, or return a default value if no match is found.
 >
 
 
 ---
 
-### <a name="prettify"></a>function devoir.utils.prettify(tempStr, allWords)
+### <a name="prettify"></a>function devoir.utils.prettify(tempStr[, <i>allWords</i>])
 
 > #### Parameters
 > * **tempStr** *(String)*<br>
 >   String to modify
-> * **allWords** *(Boolean)*<br>
->   If true, capitalize the first letter of EVERY word 		(instead of just the first)
+> * **allWords** <i>(Boolean)</i><br>
+>   Optional. If true, capitalize the first letter of EVERY word
+>   (instead of just the first)<br><br>
+>   *Default value = false*
 >
 > #### Return value
 > * **return** <i>(String)</i><br>
 >   'tempStr', made 'pretty'
 >
 > #### Description
-> Capitalize the first letter of the first word, or optionally capitalize  the first letter of every word if 'allWords' is true.
+> Capitalize the first letter of the first word, or optionally capitalize
+> the first letter of every word if 'allWords' argument is true.
 >
 
 
 ---
 
-### <a name="flatten"></a>function devoir.utils.flatten(obj, maxDepth)
+### <a name="flatten"></a>function devoir.utils.flatten(obj[, <i>maxDepth</i>])
 
 > #### Parameters
 > * **obj** *(Object)*<br>
 >   Object to flatten
-> * **maxDepth** *(Number)*<br>
->   If specified, don't traverse any deepr than this number of levels
+> * **maxDepth** <i>(Number)</i><br>
+>   Optional. If specified, don't traverse any deeper than this number of levels
 >
 > #### Return value
 > * **return** <i>(Object)</i><br>
 >   Flattened object
 >
 > #### Description
-> Flatten an object where the returned object's keys are full path notation, i.e: 		{ 			my: {}, 			my.path: {}, 			my.path.to: {}, 			my.path.to.key: [], 			my.path.to.key[0]: 'Derp', 			my.path.to.key[1]: 'Hello' 		}
+> Flatten an object where the returned object's keys are full path notation, i.e:
+> {
+> my: {},
+> my.path: {},
+> my.path.to: {},
+> my.path.to.key: [],
+> my.path.to.key[0]: 'Derp',
+> my.path.to.key[1]: 'Hello'
+> }
 >
 
 
 ---
 
-### <a name="enumerate"></a>function devoir.utils.enumerate(args, func)
+### <a name="enumerate"></a>function devoir.utils.enumerate(func, args...)
 
 > #### Parameters
-> * **args** *(Array)*<br>
->   Array object to enumerate
 > * **func** *(Function)*<br>
->   Callback function. Takes the (currentValue, sumValue, isLast) as arguments.  "this" context is an empty object that can be used for what-ever in the enumerator. The  return value of this callback IS the final enumerated value.
+>   Callback function. Takes the (currentValue, sumValue, isLast) as arguments.
+> * **args...** *(Array)*<br>
+>   Values / Arrays to enumerate
+>   "this" context is an empty object that can be used for what-ever in the enumerator. The
+>   return value of this callback IS the final enumerated value.
 >
 > #### Return value
 > * **return** <i>(*)</i><br>
@@ -235,10 +256,8 @@
 > ```javascript
 > //Make a sum enumerator
 > var finalSum = D.utils.enumerate([5,3.4,4,87,23.3], function(current, total) {
->  if (!total) //total starts as "undefined"
->    total = 0;
 >  this.lastNumber = current; //Context can be used to "save" states between interations
->  return total + current;
+>  return ((!total) ? 0 : total) + current;
 > });
 > ```
 >
@@ -246,18 +265,19 @@
 
 ---
 
-### <a name="average"></a>function devoir.utils.average([<i>args...</i>])
+### <a name="average"></a>function devoir.utils.average(args...)
 
 > #### Parameters
-> * **args...** <i>(Number)</i><br>
->   Optional. Argument list as numbers
+> * **args...** *(Number)*<br>
+>   Argument list as numbers
 >
 > #### Return value
-> * **return** <i>(*)</i><br>
+> * **return** <i>(Number)</i><br>
 >   Average of all numbers
 >
 > #### Description
-> Return the average of all provided values. This uses <a href="Devoir+Utils#enumerate">devoir.utils.enumerate</a> as follows:<br><br>  D.utils.enumerate(arguments, function(a, b, c) { if (!b) b = 0; b += a; return (c) ? b / this.length ; a; });
+> Return the average of all provided values. This uses <a href="Devoir+Utils#enumerate">devoir.utils.enumerate</a> as follows:<br><br>
+> `D.utils.enumerate(function(a, b, c) { if (!b) b = 0; b += a; return (c) ? b / this.length ; a; }, arguments);`
 >
 > #### See Also
 
@@ -267,18 +287,19 @@
 
 ---
 
-### <a name="smallest"></a>function devoir.utils.smallest([<i>args...</i>])
+### <a name="smallest"></a>function devoir.utils.smallest(args...)
 
 > #### Parameters
-> * **args...** <i>(Number)</i><br>
->   Optional. Argument list as numbers / comparitive values
+> * **args...** *(Number)*<br>
+>   Argument list as numbers / comparative values
 >
 > #### Return value
 > * **return** <i>(*)</i><br>
 >   Smallest compared value
 >
 > #### Description
-> Return the smallest of all provided values. This uses <a href="Devoir+Utils#enumerate">devoir.utils.enumerate</a> as follows:<br><br>  D.utils.enumerate(arguments, function(a, b) { return (a < b) ? a : b; });
+> Return the smallest of all provided values. This uses <a href="Devoir+Utils#enumerate">devoir.utils.enumerate</a> as follows:<br><br>
+> `D.utils.enumerate(arguments, function(a, b) { return (a > b) ? b : a; });`
 >
 > #### See Also
 
@@ -299,7 +320,8 @@
 >   Largest compared value
 >
 > #### Description
-> Return the largest of all provided values. This uses <a href="Devoir+Utils#enumerate">devoir.utils.enumerate</a> as follows:<br><br>  D.utils.enumerate(args, function(a, b) { return (a > b) ? a : b; });
+> Return the largest of all provided values. This uses <a href="Devoir+Utils#enumerate">devoir.utils.enumerate</a> as follows:<br><br>
+> `D.utils.enumerate(args, function(a, b) { return (a < b) ? b : a; });`
 >
 > #### See Also
 
@@ -313,7 +335,7 @@
 
 > #### Parameters
 > * **tempStr** *(String)*<br>
->   String to trim'
+>   String to trim
 > * **startRE** <i>(String, RegExp)</i><br>
 >   Optional. RegExp match to trim from the beginning of the string<br><br>
 >   *Default value = /^\s+/gm*
@@ -326,7 +348,9 @@
 >   Trimmed string
 >
 > #### Description
-> Trim a string by a RegExp matching start and/or end. If a startRE is specified, but no endRE, than  endRE will be the same as startRE. If neither startRE or endRE are specified than  whitespace is assumed.
+> Trim a string by a RegExp matching start and/or end. If a *startRE* argument is specified, but no *endRE* argument, than
+> *endRE* will be the same as *startRE*. If neither *startRE* or *endRE* arguments are specified than
+> whitespace is assumed.
 >
 > #### Examples
 > ```javascript
@@ -351,28 +375,32 @@
 >   True if ANY elements match ANY provided arguments, false otherwise
 >
 > #### Description
-> See if any of the elements in "testArray" match the comparison arguments provided.
+> See if any of the elements in the provided array match the comparison arguments provided.
 >
 
 
 ---
 
-### <a name="compare"></a>function devoir.utils.compare(strA, strB, dontMatchLength)
+### <a name="compare"></a>function devoir.utils.compare(strA, strB[, <i>dontMatchLength</i>])
 
 > #### Parameters
 > * **strA** *(String)*<br>
 >   First string to compare
 > * **strB** *(String)*<br>
 >   Second string to compare
-> * **dontMatchLength** *(Boolean)*<br>
->   If true, strings will not be padded to have equal lengths
+> * **dontMatchLength** <i>(Boolean)</i><br>
+>   Optional. If true, strings will not be padded to have equal lengths
 >
 > #### Return value
 > * **return** <i>(Number)</i><br>
 >   0 if strA == strB, 1 if strA is smaller than strB, and -1 if strA is larger than strB
 >
 > #### Description
-> Compare two strings/numbers. This differs from JS internal < or > because  it will "pad" the strings first so they match length. For example,  comparing "a" with "aaaa" will pad the first argument to be "000a"  so the internal compairison would be:<br>  ("000a" == "aaaa") ? 0 : (("000a" < "aaaa") ? 1 : -1);
+> Compare two strings/numbers. This differs from JS internal < or > because
+> it will "pad" the strings first so they match length. For example,
+> comparing "a" with "aaaa" will pad the first argument to be "000a"
+> so the internal compairison would be:<br>
+> `("000a" == "aaaa") ? 0 : (("000a" < "aaaa") ? 1 : -1);`
 >
 
 

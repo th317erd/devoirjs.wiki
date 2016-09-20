@@ -1,4 +1,4 @@
-## <a name="data"></a>devoir.data
+## <a name="data"></a>Namespace devoir.data
 
 ### <a name="extend"></a>function devoir.data.extend([<i>flags</i>[, <i>args</i>]])
 
@@ -13,7 +13,9 @@
 >   Base object with all other objects merged into it
 >
 > #### Description
-> Extend (copy) objects into base object. This should ALWAYS be used instead of jQuery.extend 		because it is faster, and more importantly because it WILL NOT mangle instantiated 		sub-objects.
+> Extend (copy) objects into base object. This should ALWAYS be used instead of jQuery.extend
+> because it is faster, and more importantly because it WILL NOT mangle instantiated
+> sub-objects.
 >
 
 
@@ -32,7 +34,8 @@
 >   Array of extracted properties. If the property wasn't found the array element will be 'undefined'.
 >
 > #### Description
-> This is not the same as <a href="Devoir+Utils#extract">devoir.utils.extract.</a> 		It extracts elements from an Array of Objects (not parts from a String).
+> This is not the same as 
+> It extracts elements from an Array of Objects (not parts from a String).
 >
 > #### See Also
 
@@ -133,7 +136,8 @@
 >
 > #### Return value
 > * **return** <i>(Object)</i><br>
->   An object where each key is a key in at least one of the objects passed in. 		The value for each key is the number of times that key was encountered.
+>   An object where each key is a key in at least one of the objects passed in.
+>   The value for each key is the number of times that key was encountered.
 >
 > #### Description
 > Merge/Facet keys of all objects passed in
@@ -158,7 +162,8 @@
 >
 > #### Return value
 > * **return** <i>(Array)</i><br>
->   If 'keys' is false or an Object, than all array elements will be the properties of the supplied object(s). 		If 'keys' is true, than all array elements will be the keys of all the properties of the supplied object(s).
+>   If 'keys' is false or an Object, than all array elements will be the properties of the supplied object(s).
+>   If 'keys' is true, than all array elements will be the keys of all the properties of the supplied object(s).
 >
 > #### Description
 > Convert Object(s) to an Array/Array of keys
