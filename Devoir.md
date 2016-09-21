@@ -116,11 +116,10 @@
 > #### Examples
 > ```javascript
 > var obj = {hello: {world: "!!!"}, arr:[[1,2],3,4,5]};
->  devoir.get(obj, 'hello.world'); //!!!
->  devoir.get(obj, "some.key.that.doesn't.exist", 'not found'); //not found
->  devoir.get(obj, "arr[0][0]"); //1
->  devoir.get(obj, "arr[1]"); //3
-> *
+> devoir.get(obj, 'hello.world'); //!!!
+> devoir.get(obj, "some.key.that.doesn't.exist", 'not found'); //not found
+> devoir.get(obj, "arr[0][0]"); //1
+> devoir.get(obj, "arr[1]"); //3
 > ```
 >
 
@@ -155,11 +154,10 @@
 > #### Examples
 > ```javascript
 > var obj = {};
->  devoir.set(obj, 'hello.world', '!!!'); //hello.world
->  devoir.set(set, "arr[]", [1]); //arr[0]
->  devoir.set(obj, "arr[0][1]", 2); //arr[0][1]
->  devoir.set(obj, "arr[]", 3); //arr[1]
-> *
+> devoir.set(obj, 'hello.world', '!!!'); //hello.world
+> devoir.set(set, "arr[]", [1]); //arr[0]
+> devoir.set(obj, "arr[0][1]", 2); //arr[0][1]
+> devoir.set(obj, "arr[]", 3); //arr[1]
 > ```
 >
 

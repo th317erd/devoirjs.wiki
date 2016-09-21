@@ -4,13 +4,15 @@
 
 > #### Parameters
 > * **callback** <i>(Function)</i><br>
->   Optional. Callback function to call when deferred is fully initialized, called on "nextTick" by default, unless deferred is in "immediate" mode
+>   Optional. Callback function. If specified call as soon as the deferred is created. If the "immediate" flag is specified, call the callback immediately upon construction, otherwise call on "nextTick"
 > * **options** <i>(Object)</i><br>
->   Optional. Options for deferred. Two possible properties are "raw" and "immediate". Please see <a href="Devoir+Deferred#raw">devoir.Deferred.raw</a> and <a href="Devoir+Deferred#immediate">devoir.Deferred.immediate</a> for more info
+>   Optional. Options object. There are two possible options:<br>
+>    * "raw": (default false), if true, deferred resolution arguments will be passed as a single array to any bound resolution / rejection listeners. By default resolution arguments will be passed directly to any bound listeners in the order provided to "resolve"
+>    * "immediate": (default false), if true, this deferred will call its callback immediately, and also call any listeners immediately upon resolution / rejection. Default is to call callback and listeners on "nextTick"
 >
 > #### Return value
 > * **return** <i>(Deferred)</i><br>
->   Return a new deferred
+>   A new Deferred instance
 >
 > #### Description
 > Create a new Deferred. If a callback is provided it will be called as soon as the deferred is fully initialized (on nextTick), or immediately if immediate mode is true.
@@ -18,6 +20,55 @@
 > * resolve: is called to resolve this deferred, optionally passing any arguments you wish to resolve the deferred with
 > * reject: is called to reject this deferred, optionally passing any arguments you wish to reject the deferred with
 > * notify: is called to update the progress of this deferred. Normally there would only be one numerical argument in the range 0-1, but any arguments are valid (progress will be set to arguments provided)
+>
+> #### Examples
+> ```javascript
+> function loadFile(fileName) {
+>  var fs = require('fs');
+>  return new devoir.Deferred(function(resolve, reject) {
+>    fs.loadFile(fileName, function(err, contents) {
+>      if (err) {
+>        reject(err);
+>        return;
+>      }
+>       resolve(contents);
+>    });
+>  });	
+> }
+> ```
+> ```javascript
+> function longTask() {
+>  var def = new devoir.Deferred();
+>  setTimeout(function() {
+>    def.resolve();
+>  }, 6000);
+>  return def.promise();
+> }
+> ```
+> ```javascript
+> function loadFile(fileName) {
+>  var fs = require('fs');
+>  return new devoir.Deferred(function(resolve, reject) {
+>    fs.loadFile(fileName, function(err, contents) {
+>      if (err) {
+>        reject(err);
+>        return;
+>      }
+>       resolve(contents);
+>    });
+>  });	
+> }
+> function loadMultipleFiles(fileNames) {
+>  //Create an array of deferreds
+>  var deferreds = [];
+>  for (var i = 0, il = fileNames.length; i < il; i++) {
+>    deferreds.push(loadFile(fileNames[i]));
+>  }
+>   //Create a new deferred that will resolve when all other deferreds have resolved
+>  //If anyone of the deferreds fail the entire deferred chain will fail
+>  return devoir.Deferred.all(deferreds);
+> }
+> ```
 >
 
 
@@ -35,8 +86,7 @@
 >
 > #### Return value
 > * **return** <i>(Deferred)</i><br>
->   Return a new deferred that can be used for chaining (if *callback* returns a deferred, this deferred wont resolve until the one returned by *callback* resolves) 
->   *
+>   Return a new deferred that can be used for chaining (if *callback* returns a deferred, this deferred wont resolve until the one returned by *callback* resolves)
 >
 > #### Description
 > Call *successCallback* when deferred resolves (or *errorCallback* if deferred is rejected), passing arguments as provided to <a href="Devoir+Deferred#resolve">devoir.Deferred.resolve</a> (unless the "raw" option is set, and then all arguments will be provided in a single array)

@@ -193,7 +193,7 @@
 >   String to modify
 > * **allWords** <i>(Boolean)</i><br>
 >   Optional. If true, capitalize the first letter of EVERY word
->   (instead of just the first)<br><br>
+>   		(instead of just the first)<br><br>
 >   *Default value = false*
 >
 > #### Return value
@@ -242,8 +242,8 @@
 >   Callback function. Takes the (currentValue, sumValue, isLast) as arguments.
 > * **args...** *(Array)*<br>
 >   Values / Arrays to enumerate
->   "this" context is an empty object that can be used for what-ever in the enumerator. The
->   return value of this callback IS the final enumerated value.
+>    "this" context is an empty object that can be used for what-ever in the enumerator. The
+>    return value of this callback IS the final enumerated value.
 >
 > #### Return value
 > * **return** <i>(*)</i><br>

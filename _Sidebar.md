@@ -38,6 +38,17 @@
     * <a href="Devoir+Deferred#static-every">every</a>
     * <a href="Devoir+Deferred#static-resolve">resolve</a>
     * <a href="Devoir+Deferred#static-reject">reject</a>
+  * <a href="Devoir+Tokenizer#Tokenizer">Tokenizer</a>
+    * <a href="Devoir+Tokenizer#constructor">constructor</a>
+    * <a href="Devoir+Tokenizer#match">match</a>
+    * <a href="Devoir+Tokenizer#matchTokens">matchTokens</a>
+    * <a href="Devoir+Tokenizer#join">join</a>
+    * <a href="Devoir+Tokenizer#joinTokens">joinTokens</a>
+    * <a href="Devoir+Tokenizer#get">get</a>
+    * <a href="Devoir+Tokenizer#getTokens">getTokens</a>
+    * <a href="Devoir+Tokenizer#indexOf">indexOf</a>
+    * <a href="Devoir+Tokenizer#indexOfTokens">indexOfTokens</a>
+    * <a href="Devoir+Tokenizer#parse">parse</a>
   * <a href="Devoir+Utils#utils">utils</a>
     * <a href="Devoir+Utils#snapToGrid">snapToGrid</a>
     * <a href="Devoir+Utils#spliceStr">spliceStr</a>
