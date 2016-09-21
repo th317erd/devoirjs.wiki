@@ -74,15 +74,15 @@
 
 ---
 
-### <a name="then"></a>member function devoir.Deferred.then(successCallback, notificationCallback[, <i>errorCallback</i>])
+### <a name="then"></a>member function devoir.Deferred.then(successCallback[, <i>errorCallback</i>[, <i>notificationCallback</i>]])
 
 > #### Parameters
 > * **successCallback** *(Function)*<br>
 >   Callback function to call when deferred has resolved
-> * **notificationCallback** *(Function)*<br>
->   Callback function to call when deferred gets a notification update
 > * **errorCallback** <i>(Function)</i><br>
 >   Optional. Callback function to call when deferred is rejected
+> * **notificationCallback** <i>(Function)</i><br>
+>   Optional. Callback function to call when deferred gets a notification update
 >
 > #### Return value
 > * **return** <i>(Deferred)</i><br>
