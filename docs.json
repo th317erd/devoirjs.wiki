@@ -1460,8 +1460,8 @@
                         "types": [
                           {
                             "type": "type",
-                            "name": "Boolean|undefined",
-                            "desc": "**false** if walk was canceled (from callback). Undefined otherwise."
+                            "name": "Boolean",
+                            "desc": "**false** to abort walking"
                           }
                         ]
                       }
@@ -1470,7 +1470,17 @@
                 }
               ],
               "name": "walk",
-              "desc": "Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted."
+              "desc": "Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Boolean|undefined",
+                    "desc": "**false** if walk was canceled (from callback). Undefined otherwise."
+                  }
+                ]
+              }
             },
             {
               "type": "function",

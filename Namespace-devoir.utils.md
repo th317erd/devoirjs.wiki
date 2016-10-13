@@ -113,7 +113,7 @@
 >    * (<i>Function</i>) <a href="Function-devoir.utils.walk.callback#type-Function">&gt;&gt;&gt;</a> Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.
 > 
 > #### Return value
->  * None
+> * (<i>Boolean|undefined</i>) **false** if walk was canceled (from callback). Undefined otherwise.
 > 
 > #### Description
 > Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.
