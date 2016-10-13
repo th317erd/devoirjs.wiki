@@ -1,0 +1,1115 @@
+{
+  "type": "global",
+  "properties": [
+    {
+      "type": "namespace",
+      "name": "devoir",
+      "functions": [],
+      "properties": [
+        {
+          "type": "namespace",
+          "name": "data",
+          "functions": [
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "flags",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Object",
+                      "desc": "Will be considered the first of <b>args</b>",
+                      "visibility": "public",
+                      "properties": []
+                    },
+                    {
+                      "type": "type",
+                      "name": "Boolean",
+                      "desc": "If true this is a deep copy"
+                    },
+                    {
+                      "type": "type",
+                      "name": "Number",
+                      "desc": "This is a bitwise combination of flags. Flags include: devoir.data.extend.DEEP, devoir.data.extend.NO_OVERWRITE, and devoir.data.extend.FILTER. If the 'FILTER' flag is specified the 2nd argument is expected to be a function to assist in which keys to copy"
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Object",
+                      "desc": "Objects to copy into base object. First object in the argument list is the base object.",
+                      "visibility": "public",
+                      "properties": []
+                    },
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "If the second argument is a function and the bitwise flag \"FILTER\" is set then this function will be the callback used to filter the keys of objects during copy",
+                      "visibility": "protected",
+                      "parameters": [
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "key",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "String",
+                              "desc": "Key of object(s) being copied"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "value",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "*",
+                              "desc": "Value being copied"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "src",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "Object",
+                              "desc": "Objects to copy into base object. First object in the argument list is the base object.",
+                              "visibility": "public",
+                              "properties": []
+                            }
+                          ]
+                        },
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "dstValue",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "*",
+                              "desc": "Value of same key at destination, if any"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "dst",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "Object",
+                              "desc": "Objects to copy into base object. First object in the argument list is the base object.",
+                              "visibility": "public",
+                              "properties": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "name": "extend",
+              "desc": "Extend (copy) objects into base object. This should ALWAYS be used instead of jQuery.extend\n\t\tbecause it is faster, and more importantly because it WILL NOT mangle instantiated\n\t\tsub-objects.",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Object",
+                    "visibility": "public",
+                    "properties": [],
+                    "desc": "Base object with all other objects merged into it"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "key",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "String",
+                      "desc": "Key to extract from all objects"
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Object",
+                      "desc": "Array(s) to extract from",
+                      "visibility": "public",
+                      "properties": []
+                    }
+                  ]
+                }
+              ],
+              "name": "extract",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.utils.extract.",
+                  "fullPath": "devoir.utils.extract."
+                },
+                {
+                  "type": "see",
+                  "path": "devoir.data.toLookup",
+                  "fullPath": "function:devoir.data.toLookup"
+                }
+              ],
+              "desc": "Extracts elements from an Array of Objects (not parts from a String). This is not the same as @@@devoir.utils.extract.@@@",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Object",
+                    "visibility": "public",
+                    "properties": [],
+                    "desc": "Array of extracted properties. If the property wasn't found the array element will be 'undefined'."
+                  }
+                ]
+              },
+              "examples": [
+                {
+                  "type": "example",
+                  "language": "javascript",
+                  "example": "var myParts = D.data.extract('id', [\n {\n   id:'derp',\n   field: 'derp'\n },\n {\n   id:'dog',\n   field: 'dog'\n },\n {\n   id:'cat',\n   field: 'cat'\n }\n], [\n {\n   id:'another',\n   field: 'another'\n },\n {\n   id:'field',\n   field: 'field'\n }\n]);\nmyParts === ['derp','dog','cat','another','field'];"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "key",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "String",
+                      "desc": "Key to match on all objects. If key is undefined or null, the index will be used instead."
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "data",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Array",
+                      "desc": "Array to create map from"
+                    }
+                  ]
+                }
+              ],
+              "name": "toLookup",
+              "desc": "This takes an Array and returns a reference map for quick lookup.",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Object",
+                    "visibility": "public",
+                    "properties": [],
+                    "desc": "Each key in the object will be the value in the Array specified by 'key'"
+                  }
+                ]
+              },
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.data.extract",
+                  "fullPath": "function:devoir.data.extract"
+                }
+              ],
+              "examples": [
+                {
+                  "type": "example",
+                  "language": "javascript",
+                  "example": "var myMap = D.data.toLookup('id', [\n {\n   id:'derp',\n   field: 'derp'\n },\n {\n   id:'dog',\n   field: 'dog'\n },\n {\n   id:'cat',\n   field: 'cat'\n }\n]);\nmyMap === {\n 'derp': {\n   id:'derp',\n   field: 'derp'\n },\n 'dog': {\n   id:'dog',\n   field: 'dog'\n },\n 'cat': {\n   id:'cat',\n   field: 'cat'\n }\n};"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "objects...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Object",
+                      "desc": "Object(s) to gather unique keys from",
+                      "visibility": "public",
+                      "properties": []
+                    }
+                  ]
+                }
+              ],
+              "name": "mergeKeys",
+              "desc": "Merge/Facet keys of all objects passed in",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Object",
+                    "visibility": "public",
+                    "properties": [],
+                    "desc": "An object where each key is a key in at least one of the objects passed in.\n\t\tThe value for each key is the number of times that key was encountered."
+                  }
+                ]
+              },
+              "examples": [
+                {
+                  "type": "example",
+                  "language": "javascript",
+                  "example": "var obj1 = {hello:'world',derp:'cool'}, obj2 = {hello:'dude',cool:'beans'};\n$mn.data.mergeKeys(obj1, obj2); //= {hello:2,derp:1,cool:1}"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "keys",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Boolean",
+                      "desc": "Specifies if the result will be an array of keys (true), or an array of objects (false)"
+                    },
+                    {
+                      "type": "type",
+                      "name": "Object",
+                      "desc": "The first object to convert",
+                      "visibility": "public",
+                      "properties": []
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Object",
+                      "desc": "Objects to add to Array",
+                      "visibility": "public",
+                      "properties": []
+                    }
+                  ]
+                }
+              ],
+              "name": "toArray",
+              "desc": "Convert Object(s) to an Array/Array of keys",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Array",
+                    "desc": "If *keys* is false or an Object, than all array elements will be the properties of the supplied object(s).\n\t\tIf *keys* is true, than all array elements will be the keys of all the properties of the supplied object(s)."
+                  }
+                ]
+              },
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.data.extract",
+                  "fullPath": "devoir.data.extract"
+                },
+                {
+                  "type": "see",
+                  "path": "devoir.data.toLookup",
+                  "fullPath": "devoir.data.toLookup"
+                }
+              ],
+              "examples": [
+                {
+                  "type": "example",
+                  "language": "javascript",
+                  "example": "var myArray = D.data.toArray(\n{\n  id:'derp',\n  field: 'test',\n  caption: 'Hello world!'\n});\nmyArray === ['derp','test','Hello World!'];\nmyArray = myArray = D.data.toArray(true,\n{\n  id:'derp',\n  field: 'test',\n  caption: 'Hello world!'\n});\nmyArray === ['id','field','caption'];"
+                }
+              ]
+            }
+          ],
+          "properties": []
+        },
+        {
+          "type": "class",
+          "name": "Deferred",
+          "functions": [
+            {
+              "type": "constructor",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "callback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function. If specified call as soon as the deferred is created. If the \"immediate\" flag is specified, call the callback immediately upon construction, otherwise call on \"nextTick\"",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "options",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Object",
+                      "visibility": "public",
+                      "properties": [
+                        {
+                          "type": "property",
+                          "visibility": "public",
+                          "default": "false",
+                          "name": "raw",
+                          "desc": "if true, deferred resolution arguments will be passed as a single array to any bound resolution / rejection listeners. By default resolution arguments will be passed directly to any bound listeners in the order provided to \"resolve\""
+                        },
+                        {
+                          "type": "property",
+                          "visibility": "public",
+                          "default": "false",
+                          "name": "immediate",
+                          "desc": "if true, this deferred will call its callback immediately, and also call any listeners immediately upon resolution / rejection. Default is to call callback and listeners on \"nextTick\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "name": "constructor",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new Deferred instance"
+                  }
+                ]
+              },
+              "examples": [
+                {
+                  "type": "example",
+                  "language": "javascript",
+                  "example": "function loadFile(fileName) {\n var fs = require('fs');\n return new devoir.Deferred(function(resolve, reject) {\n   fs.loadFile(fileName, function(err, contents) {\n     if (err) {\n       reject(err);\n       return;\n     }\n      resolve(contents);\n   });\n });\t\n}"
+                },
+                {
+                  "type": "example",
+                  "language": "javascript",
+                  "example": "function longTask() {\n var def = new devoir.Deferred();\n setTimeout(function() {\n   def.resolve();\n }, 6000);\n return def.promise();\n}"
+                },
+                {
+                  "type": "example",
+                  "language": "javascript",
+                  "example": "function loadFile(fileName) {\n var fs = require('fs');\n return new devoir.Deferred(function(resolve, reject) {\n   fs.loadFile(fileName, function(err, contents) {\n     if (err) {\n       reject(err);\n       return;\n     }\n      resolve(contents);\n   });\n });\t\n}\nfunction loadMultipleFiles(fileNames) {\n //Create an array of deferreds\n var deferreds = [];\n for (var i = 0, il = fileNames.length; i < il; i++) {\n   deferreds.push(loadFile(fileNames[i]));\n }\n  //Create a new deferred that will resolve when all other deferreds have resolved\n //If anyone of the deferreds fail the entire deferred chain will fail\n return devoir.Deferred.all(deferreds);\n}"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "successCallback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function to call when deferred has resolved",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "errorCallback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function to call when deferred is rejected",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "notificationCallback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function to call when deferred gets a notification update",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                }
+              ],
+              "name": "then",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.resolve",
+                  "fullPath": "devoir.Deferred.resolve"
+                }
+              ],
+              "desc": "Call *successCallback* when deferred resolves (or *errorCallback* if deferred is rejected), passing arguments as provided to @@@devoir.Deferred.resolve@@@ (unless the \"raw\" option is set, and then all arguments will be provided in a single array)",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "Return a new deferred that can be used for chaining (if *successCallback* returns a deferred, this deferred wont resolve until the one returned by *successCallback* resolves)"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "alias",
+              "name": "done",
+              "subType": "function",
+              "path": "function:devoir.Deferred.then",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.then",
+                  "fullPath": "function:devoir.Deferred.then"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "errorCallback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function to call if deferred is rejected",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                }
+              ],
+              "name": "fail",
+              "desc": "Call *errorCallback* if deferred is rejected",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.then",
+                  "fullPath": "devoir.Deferred.then"
+                }
+              ],
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new deferred that can be used for chaining. See @@@devoir.Deferred.then@@@"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "alias",
+              "name": "catch",
+              "subType": "function",
+              "path": "function:devoir.Deferred.fail",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.fail",
+                  "fullPath": "function:devoir.Deferred.fail"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "notificationCallback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function to call if deferred gets a progress notification event",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                }
+              ],
+              "name": "notification",
+              "desc": "Call *notificationCallback* if deferred gets a notification event",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.then",
+                  "fullPath": "devoir.Deferred.then"
+                }
+              ],
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new deferred that can be used for chaining. See @@@devoir.Deferred.then@@@"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "callback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function to call if deferred gets resolved or rejected",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                },
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "notificationCallback",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Function",
+                      "desc": "Callback function to call if deferred gets a progress notification event",
+                      "visibility": "protected",
+                      "parameters": []
+                    }
+                  ]
+                }
+              ],
+              "name": "always",
+              "desc": "Call *callback* if deferred gets resolved or rejected. Call *notificationCallback* if deferred gets a progress notification",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.then",
+                  "fullPath": "devoir.Deferred.then"
+                }
+              ],
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new deferred that can be used for chaining. See @@@devoir.Deferred.then@@@"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "*",
+                      "desc": "Arguments to resolve this deferred with. These will be passed on to any bound resolve callbacks"
+                    }
+                  ]
+                }
+              ],
+              "name": "resolve",
+              "desc": "Resolve this deferred with the arguments provided",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "undefined",
+                    "desc": "None"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "*",
+                      "desc": "Arguments to reject this deferred with. These will be passed on to any bound reject callbacks"
+                    }
+                  ]
+                }
+              ],
+              "name": "reject",
+              "desc": "Reject this deferred with the arguments provided",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "undefined",
+                    "desc": "None"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "*",
+                      "desc": "Arguments to notify this deferred with. These will be passed on to any bound notification callbacks"
+                    }
+                  ]
+                }
+              ],
+              "name": "notify",
+              "desc": "Notify this deferred with a progress update (usually a Number between 0 and 1, but is not required to be a number)",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "undefined",
+                    "desc": "None"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [],
+              "name": "promise",
+              "desc": "Return a special clone deferred object that can be used as a normal \"view\" into this deferred, but can not be updated / modified (read only)",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A read-only clone of this deferred"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [],
+              "name": "status",
+              "desc": "Get the status of this deferred",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "String",
+                    "desc": "**\"pending\"** if the deferred is still pending, **\"fulfilled\"** if the deferred has been resolved, or **\"rejected\"** if the deferred has been rejected"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "alias",
+              "name": "state",
+              "subType": "function",
+              "path": "function:devoir.Deferred.status",
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.status",
+                  "fullPath": "function:devoir.Deferred.status"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [],
+              "name": "progress",
+              "desc": "Get the progress for this deferred as set by notifications",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "*",
+                    "desc": "The current progress (usually a Number) of this deferred"
+                  }
+                ]
+              },
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.notify",
+                  "fullPath": "function:devoir.Deferred.notify"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "deferred",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Deferred",
+                      "desc": "The deferred to proxy events to"
+                    }
+                  ]
+                }
+              ],
+              "name": "proxy",
+              "desc": "Proxy the resolution / rejection / notifications of this deferred to the deferred specified by *deferred* argument",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new Deferred that can be used for chaining"
+                  }
+                ]
+              },
+              "see": [
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.resolve",
+                  "fullPath": "function:devoir.Deferred.resolve"
+                },
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.reject",
+                  "fullPath": "function:devoir.Deferred.reject"
+                },
+                {
+                  "type": "see",
+                  "path": "devoir.Deferred.notify",
+                  "fullPath": "function:devoir.Deferred.notify"
+                }
+              ]
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "set",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Boolean",
+                      "desc": "If specified, set **\"immediate\"** mode according to boolean value. If not specified, return \"immediate\" mode state"
+                    }
+                  ]
+                }
+              ],
+              "name": "immediate",
+              "desc": "Get/Set this deferred's **\"immediate\"** mode. In **\"immediate\"** mode all callbacks are called immediately, instead of \"nextTick\", which is the default",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Boolean",
+                    "desc": "If *set* is not specified, return the current **\"immediate\"** mode state"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "protected",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "set",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Boolean",
+                      "desc": "If specified, set \"raw\" mode according to boolean value. If not specified, return \"raw\" mode state"
+                    }
+                  ]
+                }
+              ],
+              "name": "raw",
+              "desc": "Get/Set this deferred's **\"raw\"** mode. In **\"raw\"** mode all callbacks are called with a single array of arguments as the argument to any callbacks instead of passing arguments as supplied to resolve/reject/notify",
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Boolean",
+                    "desc": "If *set* is not specified, return the current **\"raw\"** mode state"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "deferreds",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Array",
+                      "desc": "Array if deferreds to wait on"
+                    }
+                  ]
+                }
+              ],
+              "name": "all",
+              "desc": "This will create a new deferred that waits on the status of ALL deferreds passed to it. If any one of the deferreds is rejected the entire chain is rejected",
+              "static": true,
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new deferred wrapping all deferreds provided by the argument *deferreds*"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "deferreds",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Array",
+                      "desc": "Array if deferreds to wait on"
+                    }
+                  ]
+                }
+              ],
+              "name": "race",
+              "desc": "This will create a new deferred that waits on the status of ALL deferreds passed to it. This deferred will be resolved/rejected as soon as any one of the deferreds is resolved or rejected",
+              "static": true,
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new deferred wrapping all deferreds provided by the argument *deferreds*"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": false,
+                  "name": "deferreds",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "Array",
+                      "desc": "Array if deferreds to wait on"
+                    }
+                  ]
+                }
+              ],
+              "name": "every",
+              "desc": "This will create a new deferred that waits on the status of ALL deferreds passed to it. This deferred will not resolve / reject until ALL deferreds have resolved / rejected. If anyone of the deferreds has been rejected than the whole chain is rejected",
+              "static": true,
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new deferred wrapping all deferreds provided by the argument *deferreds*"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "*",
+                      "desc": "Any arguments you wish to resolve the deferred with"
+                    }
+                  ]
+                }
+              ],
+              "name": "resolve",
+              "desc": "Create an immediately resolved deferred with any arguments passed to resolve. This is the same as: `var def = new devoir.Deferred(undefined, {immediate: true});def.resolve(args...);`",
+              "static": true,
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new resolved deferred"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "function",
+              "visibility": "public",
+              "parameters": [
+                {
+                  "type": "parameter",
+                  "optional": true,
+                  "name": "args...",
+                  "types": [
+                    {
+                      "type": "type",
+                      "name": "*",
+                      "desc": "Any arguments you wish to reject the deferred with"
+                    }
+                  ]
+                }
+              ],
+              "name": "reject",
+              "desc": "Create an immediately rejected deferred with any arguments passed to reject. This is the same as: `var def = new devoir.Deferred(undefined, {immediate: true});def.reject(args...);`",
+              "static": true,
+              "returns": {
+                "type": "return",
+                "types": [
+                  {
+                    "type": "type",
+                    "name": "Deferred",
+                    "desc": "A new rejected deferred"
+                  }
+                ]
+              }
+            }
+          ],
+          "properties": [],
+          "visibility": "public",
+          "desc": "Devoir Deferreds"
+        }
+      ]
+    }
+  ]
+}

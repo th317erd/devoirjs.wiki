@@ -1,0 +1,3 @@
+### <a href="Type_devoir_data_toArray_args_Object.md#type-Object"></a>(Object) parameter args...
+
+

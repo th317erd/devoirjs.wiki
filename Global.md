@@ -1,0 +1,1 @@
+<a href="Global.md#namespace-devoir"></a>

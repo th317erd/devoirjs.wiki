@@ -1,0 +1,9 @@
+### <a href="Type_devoir_data_extend_args_Object.md#type-Object"></a>(Object) parameter args...
+
+
+### <a href="Type_devoir_data_extend_args_Object.md#type-Object"></a>(Object) parameter args...
+
+
+### <a href="Type_devoir_data_extend_args_Object.md#type-Object"></a>(Object) parameter args...
+
+
