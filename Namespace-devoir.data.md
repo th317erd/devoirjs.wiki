@@ -184,3 +184,62 @@
 
 ---
 
+### <a name="function-walk"></a>function walk(data, callback)
+> #### Parameters
+>  * **data** 
+>    * (<i>Object</i>) Object to walk
+>  * **callback** 
+>    * (<i>Function</i>) <a href="Function-devoir.data.walk.callback#type-Function">&gt;&gt;&gt;</a> Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.
+> 
+> #### Return value
+> * (<i>Boolean|undefined</i>) **false** if walk was canceled (from callback). Undefined otherwise.
+> 
+> #### Description
+> Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.
+> 
+> 
+
+---
+
+### <a name="function-flatten"></a>function flatten(obj[, <i>maxDepth</i>])
+> #### Parameters
+>  * **obj** 
+>    * (<i>Object</i>) Object to flatten
+>  * **maxDepth** <i>[optional]</i>
+>    * (<i>Number</i>) If specified, don't traverse any deeper than this number of levels
+> 
+> #### Return value
+> * (<i>Object</i>) Flattened object
+> 
+> #### Description
+> Flatten an object where the returned object's keys are full path notation, i.e:
+> 		{
+> 			my: {},
+> 			my.path: {},
+> 			my.path.to: {},
+> 			my.path.to.key: [],
+> 			my.path.to.key[0]: 'Derp',
+> 			my.path.to.key[1]: 'Hello'
+> 		}
+> 
+> 
+
+---
+
+### <a name="function-ifAny"></a>function ifAny(testArray[, <i>args...</i>])
+> #### Parameters
+>  * **testArray** 
+>    * (<i>Array|Object</i>) Array/Object to iterate
+>  * **args...** <i>[optional]</i>
+>    * (<i>*</i>) Any object/value to test with strict comparison against elements of "testArray" (testArray[0]===arg[1]||testArray[0]===arg[2]...)
+> 
+> #### Return value
+> * (<i>Boolean</i>) **true** if ANY elements match ANY provided arguments, **false** otherwise
+> 
+> #### Description
+> See if any of the elements in the provided array match the comparison arguments provided
+> 
+> 
+
+---
+
