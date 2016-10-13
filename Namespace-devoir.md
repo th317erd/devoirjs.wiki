@@ -1,3 +1,3 @@
 ## <a name="namespace-devoir"></a>namespace devoir
-(<i>namespace</i>) <a name="namespace-data">data</a>
-(<i>class</i>) <a name="class-Deferred">Deferred</a>
+* (<i>Namespace</i>) <a name="namespace-data"></a> <a href="Namespace-devoir#namespace-data">data</a>
+* (<i>Class</i>) <a name="class-Deferred"></a> <a href="Namespace-devoir#class-Deferred">Deferred</a>
