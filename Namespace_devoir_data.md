@@ -1,5 +1,5 @@
-## <a id="namespace-data"></a>namespace data
-### <a id="function-extend"></a>function extend([<i>flags</i>[, <i>args...</i>]])
+## <a name="namespace-data"></a>namespace data
+### <a name="function-extend"></a>function extend([<i>flags</i>[, <i>args...</i>]])
 > #### Parameters
 >  * **flags** <i>[optional]</i>
 >    * (<i>Object</i>) Will be considered the first of <b>args</b>
@@ -19,7 +19,7 @@
 > 
 > 
 ---
-### <a id="function-extract"></a>function extract(key[, <i>args...</i>])
+### <a name="function-extract"></a>function extract(key[, <i>args...</i>])
 > #### Parameters
 >  * **key** 
 >    * (<i>String</i>) Key to extract from all objects
@@ -66,7 +66,7 @@
 > 
 > 
 ---
-### <a id="function-toLookup"></a>function toLookup(key, data)
+### <a name="function-toLookup"></a>function toLookup(key, data)
 > #### Parameters
 >  * **key** 
 >    * (<i>String</i>) Key to match on all objects. If key is undefined or null, the index will be used instead.
@@ -116,7 +116,7 @@
 > 
 > 
 ---
-### <a id="function-mergeKeys"></a>function mergeKeys([<i>objects...</i>])
+### <a name="function-mergeKeys"></a>function mergeKeys([<i>objects...</i>])
 > #### Parameters
 >  * **objects...** <i>[optional]</i>
 >    * (<i>Object</i>) Object(s) to gather unique keys from
@@ -136,7 +136,7 @@
 > 
 > 
 ---
-### <a id="function-toArray"></a>function toArray([<i>keys</i>[, <i>args...</i>]])
+### <a name="function-toArray"></a>function toArray([<i>keys</i>[, <i>args...</i>]])
 > #### Parameters
 >  * **keys** <i>[optional]</i>
 >    * (<i>Boolean</i>) Specifies if the result will be an array of keys (true), or an array of objects (false)

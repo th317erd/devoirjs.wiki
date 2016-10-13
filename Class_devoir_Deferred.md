@@ -1,5 +1,5 @@
-## <a id="class-Deferred"></a>class Deferred
-### <a id="constructor-constructor"></a>constructor constructor(callback[, <i>options</i>])
+## <a name="class-Deferred"></a>class Deferred
+### <a name="constructor-constructor"></a>constructor constructor(callback[, <i>options</i>])
 > #### Parameters
 >  * **callback** 
 >    * (<i>Function</i>) Callback function. If specified call as soon as the deferred is created. If the "immediate" flag is specified, call the callback immediately upon construction, otherwise call on "nextTick"
@@ -63,7 +63,7 @@
 > 
 > 
 ---
-### <a id="function-always"></a>method always(callback[, <i>notificationCallback</i>])
+### <a name="function-always"></a>method always(callback[, <i>notificationCallback</i>])
 > #### Parameters
 >  * **callback** 
 >    * (<i>Function</i>) Callback function to call if deferred gets resolved or rejected
@@ -81,13 +81,13 @@
 > 
 > 
 ---
-### <a id="alias-catch"></a>method catch()
+### <a name="alias-catch"></a>method catch()
 > * Alias of method <a href="Class_devoir_Deferred.md#function-fail">fail</a>
 ---
-### <a id="alias-done"></a>method done()
+### <a name="alias-done"></a>method done()
 > * Alias of method <a href="Class_devoir_Deferred.md#function-then">then</a>
 ---
-### <a id="function-fail"></a>method fail(errorCallback)
+### <a name="function-fail"></a>method fail(errorCallback)
 > #### Parameters
 >  * **errorCallback** 
 >    * (<i>Function</i>) Callback function to call if deferred is rejected
@@ -103,7 +103,7 @@
 > 
 > 
 ---
-### <a id="function-immediate"></a>method immediate([<i>set</i>])
+### <a name="function-immediate"></a>method immediate([<i>set</i>])
 > #### Parameters
 >  * **set** <i>[optional]</i>
 >    * (<i>Boolean</i>) If specified, set **"immediate"** mode according to boolean value. If not specified, return "immediate" mode state
@@ -116,7 +116,7 @@
 > 
 > 
 ---
-### <a id="function-notification"></a>method notification(notificationCallback)
+### <a name="function-notification"></a>method notification(notificationCallback)
 > #### Parameters
 >  * **notificationCallback** 
 >    * (<i>Function</i>) Callback function to call if deferred gets a progress notification event
@@ -132,7 +132,7 @@
 > 
 > 
 ---
-### <a id="function-notify"></a>method notify([<i>args...</i>])
+### <a name="function-notify"></a>method notify([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
 >    * (<i>*</i>) Arguments to notify this deferred with. These will be passed on to any bound notification callbacks
@@ -145,7 +145,7 @@
 > 
 > 
 ---
-### <a id="function-progress"></a>method progress()
+### <a name="function-progress"></a>method progress()
 > #### Parameters
 >  * None
 > 
@@ -160,7 +160,7 @@
 > 
 > 
 ---
-### <a id="function-promise"></a>method promise()
+### <a name="function-promise"></a>method promise()
 > #### Parameters
 >  * None
 > 
@@ -172,7 +172,7 @@
 > 
 > 
 ---
-### <a id="function-proxy"></a>method proxy(deferred)
+### <a name="function-proxy"></a>method proxy(deferred)
 > #### Parameters
 >  * **deferred** 
 >    * (<i>Deferred</i>) The deferred to proxy events to
@@ -190,7 +190,7 @@
 > 
 > 
 ---
-### <a id="function-raw"></a>method raw([<i>set</i>])
+### <a name="function-raw"></a>method raw([<i>set</i>])
 > #### Parameters
 >  * **set** <i>[optional]</i>
 >    * (<i>Boolean</i>) If specified, set "raw" mode according to boolean value. If not specified, return "raw" mode state
@@ -203,7 +203,7 @@
 > 
 > 
 ---
-### <a id="function-reject"></a>method reject([<i>args...</i>])
+### <a name="function-reject"></a>method reject([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
 >    * (<i>*</i>) Arguments to reject this deferred with. These will be passed on to any bound reject callbacks
@@ -216,7 +216,7 @@
 > 
 > 
 ---
-### <a id="function-resolve"></a>method resolve([<i>args...</i>])
+### <a name="function-resolve"></a>method resolve([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
 >    * (<i>*</i>) Arguments to resolve this deferred with. These will be passed on to any bound resolve callbacks
@@ -229,10 +229,10 @@
 > 
 > 
 ---
-### <a id="alias-state"></a>method state()
+### <a name="alias-state"></a>method state()
 > * Alias of method <a href="Class_devoir_Deferred.md#function-status">status</a>
 ---
-### <a id="function-status"></a>method status()
+### <a name="function-status"></a>method status()
 > #### Parameters
 >  * None
 > 
@@ -244,7 +244,7 @@
 > 
 > 
 ---
-### <a id="function-then"></a>method then(successCallback[, <i>errorCallback</i>[, <i>notificationCallback</i>]])
+### <a name="function-then"></a>method then(successCallback[, <i>errorCallback</i>[, <i>notificationCallback</i>]])
 > #### Parameters
 >  * **successCallback** 
 >    * (<i>Function</i>) Callback function to call when deferred has resolved
@@ -264,7 +264,7 @@
 > 
 > 
 ---
-### <a id="static-function-all"></a>static method all(deferreds)
+### <a name="static-function-all"></a>static method all(deferreds)
 > #### Parameters
 >  * **deferreds** 
 >    * (<i>Array</i>) Array if deferreds to wait on
@@ -277,7 +277,7 @@
 > 
 > 
 ---
-### <a id="static-function-every"></a>static method every(deferreds)
+### <a name="static-function-every"></a>static method every(deferreds)
 > #### Parameters
 >  * **deferreds** 
 >    * (<i>Array</i>) Array if deferreds to wait on
@@ -290,7 +290,7 @@
 > 
 > 
 ---
-### <a id="static-function-race"></a>static method race(deferreds)
+### <a name="static-function-race"></a>static method race(deferreds)
 > #### Parameters
 >  * **deferreds** 
 >    * (<i>Array</i>) Array if deferreds to wait on
@@ -303,7 +303,7 @@
 > 
 > 
 ---
-### <a id="static-function-reject"></a>static method reject([<i>args...</i>])
+### <a name="static-function-reject"></a>static method reject([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
 >    * (<i>*</i>) Any arguments you wish to reject the deferred with
@@ -316,7 +316,7 @@
 > 
 > 
 ---
-### <a id="static-function-resolve"></a>static method resolve([<i>args...</i>])
+### <a name="static-function-resolve"></a>static method resolve([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
 >    * (<i>*</i>) Any arguments you wish to resolve the deferred with
