@@ -73,25 +73,25 @@
 >    * (<i>Function</i>) Callback function to call if deferred gets a progress notification event
 > 
 > #### Return value
-> * (<i>Deferred</i>) A new deferred that can be used for chaining. See <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
+> * (<i>Deferred</i>) A new deferred that can be used for chaining. See <a href="Class_devoir_Deferred#function-then">devoir.Deferred.then</a>
 > 
 > #### Description
 > Call *callback* if deferred gets resolved or rejected. Call *notificationCallback* if deferred gets a progress notification
 > 
 > #### See Also
->  * <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
+>  * <a href="Class_devoir_Deferred#function-then">devoir.Deferred.then</a>
 > 
 > 
 
 ---
 
 ### <a name="alias-catch"></a>method catch()
-> * Alias of method <a href="Class_devoir_Deferred.md#function-fail">fail</a>
+> * Alias of method <a href="Class_devoir_Deferred#function-fail">fail</a>
 
 ---
 
 ### <a name="alias-done"></a>method done()
-> * Alias of method <a href="Class_devoir_Deferred.md#function-then">then</a>
+> * Alias of method <a href="Class_devoir_Deferred#function-then">then</a>
 
 ---
 
@@ -101,13 +101,13 @@
 >    * (<i>Function</i>) Callback function to call if deferred is rejected
 > 
 > #### Return value
-> * (<i>Deferred</i>) A new deferred that can be used for chaining. See <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
+> * (<i>Deferred</i>) A new deferred that can be used for chaining. See <a href="Class_devoir_Deferred#function-then">devoir.Deferred.then</a>
 > 
 > #### Description
 > Call *errorCallback* if deferred is rejected
 > 
 > #### See Also
->  * <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
+>  * <a href="Class_devoir_Deferred#function-then">devoir.Deferred.then</a>
 > 
 > 
 
@@ -134,13 +134,13 @@
 >    * (<i>Function</i>) Callback function to call if deferred gets a progress notification event
 > 
 > #### Return value
-> * (<i>Deferred</i>) A new deferred that can be used for chaining. See <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
+> * (<i>Deferred</i>) A new deferred that can be used for chaining. See <a href="Class_devoir_Deferred#function-then">devoir.Deferred.then</a>
 > 
 > #### Description
 > Call *notificationCallback* if deferred gets a notification event
 > 
 > #### See Also
->  * <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
+>  * <a href="Class_devoir_Deferred#function-then">devoir.Deferred.then</a>
 > 
 > 
 
@@ -172,7 +172,7 @@
 > Get the progress for this deferred as set by notifications
 > 
 > #### See Also
->  * <a href="Class_devoir_Deferred.md#function-notify">devoir.Deferred.notify</a>
+>  * <a href="Class_devoir_Deferred#function-notify">devoir.Deferred.notify</a>
 > 
 > 
 
@@ -204,9 +204,9 @@
 > Proxy the resolution / rejection / notifications of this deferred to the deferred specified by *deferred* argument
 > 
 > #### See Also
->  * <a href="Class_devoir_Deferred.md#function-resolve">devoir.Deferred.resolve</a>
->  * <a href="Class_devoir_Deferred.md#function-reject">devoir.Deferred.reject</a>
->  * <a href="Class_devoir_Deferred.md#function-notify">devoir.Deferred.notify</a>
+>  * <a href="Class_devoir_Deferred#function-resolve">devoir.Deferred.resolve</a>
+>  * <a href="Class_devoir_Deferred#function-reject">devoir.Deferred.reject</a>
+>  * <a href="Class_devoir_Deferred#function-notify">devoir.Deferred.notify</a>
 > 
 > 
 
@@ -258,7 +258,7 @@
 ---
 
 ### <a name="alias-state"></a>method state()
-> * Alias of method <a href="Class_devoir_Deferred.md#function-status">status</a>
+> * Alias of method <a href="Class_devoir_Deferred#function-status">status</a>
 
 ---
 
@@ -289,10 +289,10 @@
 > * (<i>Deferred</i>) Return a new deferred that can be used for chaining (if *successCallback* returns a deferred, this deferred wont resolve until the one returned by *successCallback* resolves)
 > 
 > #### Description
-> Call *successCallback* when deferred resolves (or *errorCallback* if deferred is rejected), passing arguments as provided to <a href="Class_devoir_Deferred.md#function-resolve">devoir.Deferred.resolve</a> (unless the "raw" option is set, and then all arguments will be provided in a single array)
+> Call *successCallback* when deferred resolves (or *errorCallback* if deferred is rejected), passing arguments as provided to <a href="Class_devoir_Deferred#function-resolve">devoir.Deferred.resolve</a> (unless the "raw" option is set, and then all arguments will be provided in a single array)
 > 
 > #### See Also
->  * <a href="Class_devoir_Deferred.md#function-resolve">devoir.Deferred.resolve</a>
+>  * <a href="Class_devoir_Deferred#function-resolve">devoir.Deferred.resolve</a>
 > 
 > 
 
