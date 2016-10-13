@@ -1,4 +1,3 @@
-## <a name="namespace-data"></a>namespace data
 ### <a name="function-extend"></a>function extend([<i>flags</i>[, <i>args...</i>]])
 > #### Parameters
 >  * **flags** <i>[optional]</i>

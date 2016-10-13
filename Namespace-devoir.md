@@ -1,4 +1,3 @@
-## <a name="namespace-devoir"></a>namespace devoir
 * (<i>Namespace</i>) <a name="namespace-data"></a> <a href="Namespace-devoir.data#namespace-data">data</a>
 
 
