@@ -36,7 +36,7 @@
 > 
 > #### See Also
 >  * 
->  * <a href="Namespace_devoir_data#function-toLookup">devoir.data.toLookup</a>
+>  * <a href="Namespace-devoir.data#function-toLookup">devoir.data.toLookup</a>
 > 
 > #### Examples
 >  ```javascript
@@ -84,7 +84,7 @@
 > This takes an Array and returns a reference map for quick lookup.
 > 
 > #### See Also
->  * <a href="Namespace_devoir_data#function-extract">devoir.data.extract</a>
+>  * <a href="Namespace-devoir.data#function-extract">devoir.data.extract</a>
 > 
 > #### Examples
 >  ```javascript
@@ -160,8 +160,8 @@
 > Convert Object(s) to an Array/Array of keys
 > 
 > #### See Also
->  * <a href="Namespace_devoir_data#function-extract">devoir.data.extract</a>
->  * <a href="Namespace_devoir_data#function-toLookup">devoir.data.toLookup</a>
+>  * <a href="Namespace-devoir.data#function-extract">devoir.data.extract</a>
+>  * <a href="Namespace-devoir.data#function-toLookup">devoir.data.toLookup</a>
 > 
 > #### Examples
 >  ```javascript
