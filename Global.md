@@ -1,1 +1,1 @@
-<a href="Global.md#namespace-devoir"></a>
+<a id="Global#namespace-devoir"></a>

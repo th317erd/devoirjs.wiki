@@ -1,3 +1,3 @@
-## <a href="Namespace_devoir.md#namespace-devoir"></a>namespace devoir
-(<i>namespace</i>) <a href="Namespace_devoir.md#namespace-data">data</a>
-(<i>class</i>) <a href="Namespace_devoir.md#class-Deferred">Deferred</a>
+## <a id="Namespace_devoir#namespace-devoir"></a>namespace devoir
+(<i>namespace</i>) <a id="Namespace_devoir#namespace-data">data</a>
+(<i>class</i>) <a id="Namespace_devoir#class-Deferred">Deferred</a>
