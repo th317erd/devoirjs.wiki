@@ -1162,7 +1162,14 @@
                         {
                           "type": "parameter",
                           "optional": false,
-                          "name": "Number"
+                          "name": "num",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "Number",
+                              "desc": "Number to modify / round"
+                            }
+                          ]
                         }
                       ],
                       "returns": {
