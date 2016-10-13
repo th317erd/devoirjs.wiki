@@ -4,7 +4,7 @@
 >  * **callback** 
 >    * (<i>Function</i>) Callback function. If specified call as soon as the deferred is created. If the "immediate" flag is specified, call the callback immediately upon construction, otherwise call on "nextTick"
 >  * **options** <i>[optional]</i>
->    * (<i>Object</i>) Devoir Deferreds
+>    * (<i>Object</i>) <a href="Type_devoir_Deferred_constructor_options_Object.md#type-Object">&gt;&gt;&gt;</a> Devoir Deferreds
 > 
 > #### Return value
 > * (<i>Deferred</i>) A new Deferred instance
