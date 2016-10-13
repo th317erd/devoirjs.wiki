@@ -62,7 +62,9 @@
 >  ```
 > 
 > 
+
 ---
+
 ### <a name="function-always"></a>method always(callback[, <i>notificationCallback</i>])
 > #### Parameters
 >  * **callback** 
@@ -80,13 +82,19 @@
 >  * <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
 > 
 > 
+
 ---
+
 ### <a name="alias-catch"></a>method catch()
 > * Alias of method <a href="Class_devoir_Deferred.md#function-fail">fail</a>
+
 ---
+
 ### <a name="alias-done"></a>method done()
 > * Alias of method <a href="Class_devoir_Deferred.md#function-then">then</a>
+
 ---
+
 ### <a name="function-fail"></a>method fail(errorCallback)
 > #### Parameters
 >  * **errorCallback** 
@@ -102,7 +110,9 @@
 >  * <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
 > 
 > 
+
 ---
+
 ### <a name="function-immediate"></a>method immediate([<i>set</i>])
 > #### Parameters
 >  * **set** <i>[optional]</i>
@@ -115,7 +125,9 @@
 > Get/Set this deferred's **"immediate"** mode. In **"immediate"** mode all callbacks are called immediately, instead of "nextTick", which is the default
 > 
 > 
+
 ---
+
 ### <a name="function-notification"></a>method notification(notificationCallback)
 > #### Parameters
 >  * **notificationCallback** 
@@ -131,7 +143,9 @@
 >  * <a href="Class_devoir_Deferred.md#function-then">devoir.Deferred.then</a>
 > 
 > 
+
 ---
+
 ### <a name="function-notify"></a>method notify([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
@@ -144,7 +158,9 @@
 > Notify this deferred with a progress update (usually a Number between 0 and 1, but is not required to be a number)
 > 
 > 
+
 ---
+
 ### <a name="function-progress"></a>method progress()
 > #### Parameters
 >  * None
@@ -159,7 +175,9 @@
 >  * <a href="Class_devoir_Deferred.md#function-notify">devoir.Deferred.notify</a>
 > 
 > 
+
 ---
+
 ### <a name="function-promise"></a>method promise()
 > #### Parameters
 >  * None
@@ -171,7 +189,9 @@
 > Return a special clone deferred object that can be used as a normal "view" into this deferred, but can not be updated / modified (read only)
 > 
 > 
+
 ---
+
 ### <a name="function-proxy"></a>method proxy(deferred)
 > #### Parameters
 >  * **deferred** 
@@ -189,7 +209,9 @@
 >  * <a href="Class_devoir_Deferred.md#function-notify">devoir.Deferred.notify</a>
 > 
 > 
+
 ---
+
 ### <a name="function-raw"></a>method raw([<i>set</i>])
 > #### Parameters
 >  * **set** <i>[optional]</i>
@@ -202,7 +224,9 @@
 > Get/Set this deferred's **"raw"** mode. In **"raw"** mode all callbacks are called with a single array of arguments as the argument to any callbacks instead of passing arguments as supplied to resolve/reject/notify
 > 
 > 
+
 ---
+
 ### <a name="function-reject"></a>method reject([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
@@ -215,7 +239,9 @@
 > Reject this deferred with the arguments provided
 > 
 > 
+
 ---
+
 ### <a name="function-resolve"></a>method resolve([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
@@ -228,10 +254,14 @@
 > Resolve this deferred with the arguments provided
 > 
 > 
+
 ---
+
 ### <a name="alias-state"></a>method state()
 > * Alias of method <a href="Class_devoir_Deferred.md#function-status">status</a>
+
 ---
+
 ### <a name="function-status"></a>method status()
 > #### Parameters
 >  * None
@@ -243,7 +273,9 @@
 > Get the status of this deferred
 > 
 > 
+
 ---
+
 ### <a name="function-then"></a>method then(successCallback[, <i>errorCallback</i>[, <i>notificationCallback</i>]])
 > #### Parameters
 >  * **successCallback** 
@@ -263,7 +295,9 @@
 >  * <a href="Class_devoir_Deferred.md#function-resolve">devoir.Deferred.resolve</a>
 > 
 > 
+
 ---
+
 ### <a name="static-function-all"></a>static method all(deferreds)
 > #### Parameters
 >  * **deferreds** 
@@ -276,7 +310,9 @@
 > This will create a new deferred that waits on the status of ALL deferreds passed to it. If any one of the deferreds is rejected the entire chain is rejected
 > 
 > 
+
 ---
+
 ### <a name="static-function-every"></a>static method every(deferreds)
 > #### Parameters
 >  * **deferreds** 
@@ -289,7 +325,9 @@
 > This will create a new deferred that waits on the status of ALL deferreds passed to it. This deferred will not resolve / reject until ALL deferreds have resolved / rejected. If anyone of the deferreds has been rejected than the whole chain is rejected
 > 
 > 
+
 ---
+
 ### <a name="static-function-race"></a>static method race(deferreds)
 > #### Parameters
 >  * **deferreds** 
@@ -302,7 +340,9 @@
 > This will create a new deferred that waits on the status of ALL deferreds passed to it. This deferred will be resolved/rejected as soon as any one of the deferreds is resolved or rejected
 > 
 > 
+
 ---
+
 ### <a name="static-function-reject"></a>static method reject([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
@@ -315,7 +355,9 @@
 > Create an immediately rejected deferred with any arguments passed to reject. This is the same as: `var def = new devoir.Deferred(undefined, {immediate: true});def.reject(args...);`
 > 
 > 
+
 ---
+
 ### <a name="static-function-resolve"></a>static method resolve([<i>args...</i>])
 > #### Parameters
 >  * **args...** <i>[optional]</i>
@@ -328,4 +370,6 @@
 > Create an immediately resolved deferred with any arguments passed to resolve. This is the same as: `var def = new devoir.Deferred(undefined, {immediate: true});def.resolve(args...);`
 > 
 > 
+
 ---
+

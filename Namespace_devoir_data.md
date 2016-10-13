@@ -18,7 +18,9 @@
 > 		sub-objects.
 > 
 > 
+
 ---
+
 ### <a name="function-extract"></a>function extract(key[, <i>args...</i>])
 > #### Parameters
 >  * **key** 
@@ -65,7 +67,9 @@
 >  ```
 > 
 > 
+
 ---
+
 ### <a name="function-toLookup"></a>function toLookup(key, data)
 > #### Parameters
 >  * **key** 
@@ -115,7 +119,9 @@
 >  ```
 > 
 > 
+
 ---
+
 ### <a name="function-mergeKeys"></a>function mergeKeys([<i>objects...</i>])
 > #### Parameters
 >  * **objects...** <i>[optional]</i>
@@ -135,7 +141,9 @@
 >  ```
 > 
 > 
+
 ---
+
 ### <a name="function-toArray"></a>function toArray([<i>keys</i>[, <i>args...</i>]])
 > #### Parameters
 >  * **keys** <i>[optional]</i>
@@ -174,4 +182,6 @@
 >  ```
 > 
 > 
+
 ---
+
