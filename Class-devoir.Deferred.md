@@ -1,14 +1,9 @@
-### <a name="type-Object"></a>(Object) parameter options
-
- * **raw** (<i>false</i>): if true, deferred resolution arguments will be passed as a single array to any bound resolution / rejection listeners. By default resolution arguments will be passed directly to any bound listeners in the order provided to "resolve"
- * **immediate** (<i>false</i>): if true, this deferred will call its callback immediately, and also call any listeners immediately upon resolution / rejection. Default is to call callback and listeners on "nextTick"
-
 ### <a name="constructor-constructor"></a>constructor constructor(callback[, <i>options</i>])
 > #### Parameters
 >  * **callback** 
 >    * (<i>Function</i>) Callback function. If specified call as soon as the deferred is created. If the "immediate" flag is specified, call the callback immediately upon construction, otherwise call on "nextTick"
 >  * **options** <i>[optional]</i>
->    * (<i>Object</i>) <a href="Class-devoir.Deferred#type-Object">&gt;&gt;&gt;</a> Devoir Deferreds
+>    * (<i>Object</i>) <a href="Object-devoir.Deferred.constructor.options#type-Object">&gt;&gt;&gt;</a> Devoir Deferreds
 > 
 > #### Return value
 > * (<i>Deferred</i>) A new Deferred instance

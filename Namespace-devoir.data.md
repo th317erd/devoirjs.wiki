@@ -6,7 +6,7 @@
 >    * (<i>Number</i>) This is a bitwise combination of flags. Flags include: devoir.data.extend.DEEP, devoir.data.extend.NO_OVERWRITE, and devoir.data.extend.FILTER. If the 'FILTER' flag is specified the 2nd argument is expected to be a function to assist in which keys to copy
 >  * **args...** <i>[optional]</i>
 >    * (<i>Object</i>) Objects to copy into base object. First object in the argument list is the base object.
->    * (<i>Function</i>) If the second argument is a function and the bitwise flag "FILTER" is set then this function will be the callback used to filter the keys of objects during copy
+>    * (<i>Function</i>) <a href="Function-devoir.data.extend.args...#type-Function">&gt;&gt;&gt;</a> If the second argument is a function and the bitwise flag "FILTER" is set then this function will be the callback used to filter the keys of objects during copy
 > 
 > #### Return value
 > * (<i>Object</i>) Base object with all other objects merged into it

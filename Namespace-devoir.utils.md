@@ -6,7 +6,7 @@
 >    * (<i>Number</i>) Grid size to snap to
 >  * **func** <i>[optional]</i>
 >    * (<i>String</i>) Can be one of "floor", "round", or "ceil"
->    * (<i>Function</i>) A function that takes a single Number as an argument and returns a Number
+>    * (<i>Function</i>) <a href="Function-devoir.utils.snapToGrid.func#type-Function">&gt;&gt;&gt;</a> A function that takes a single Number as an argument and returns a Number
 > 
 > #### Return value
 > * (<i>Number</i>) Returns *num* snapped to closest *segmentSize* based on math function *func*
