@@ -1,5 +1,6 @@
 {
   "type": "global",
+  "functions": [],
   "properties": [
     {
       "type": "namespace",
