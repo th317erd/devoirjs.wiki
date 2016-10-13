@@ -1,1 +1,1 @@
-<a id="Global#namespace-devoir"></a>
+<a id="namespace-devoir"></a>
