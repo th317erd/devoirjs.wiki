@@ -54,16 +54,16 @@
 
 ---
 
-### <a name="function-noe"></a>function noe([<i>args</i>])
+### <a name="function-noe"></a>function noe([<i>args...</i>])
 > #### Parameters
->  * **args** <i>[optional]</i>
->    * (<i>Object|String|Array</i>) Arguments to check
+>  * **args...** <i>[optional]</i>
+>    * (<i>Object|String|Array|Number</i>) Arguments to check
 > 
 > #### Return value
-> * (<i>Boolean</i>) True if all arguments are 'null or empty', false otherwise.
+> * (<i>Boolean</i>) **true** if *all* arguments are 'null or empty', **false** otherwise.
 > 
 > #### Description
-> Check to see if an Object, Array, or String is empty, null or undefined.
+> Check to see if an Object, Array, String, or Number is empty, null or undefined.
 > 	A string that is nothing but whitespace is considered empty. If the Object
 > 	is a Number, return true if it *isNaN* or *!isFinite*
 > 
@@ -105,21 +105,15 @@
 
 ---
 
-### <a name="function-walk"></a>function walk(data, callback, thisPath, value, key)
+### <a name="function-walk"></a>function walk(data, callback)
 > #### Parameters
 >  * **data** 
 >    * (<i>Object</i>) Object to walk
 >  * **callback** 
->    * (<i>Function</i>) Callback to be called for every property on the object tree
->  * **thisPath** 
->    * (<i>String</i>) full key path in dot notation (i.e. 'property.child.name')
->  * **value** 
->    * (<i>Object</i>) Current property value
->  * **key** 
->    * (<i>String</i>) Key name of current property
+>    * (<i>Function</i>) <a href="Function-devoir.utils.walk.callback#type-Function">&gt;&gt;&gt;</a> Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.
 > 
 > #### Return value
-> * (<i>Boolean|undefined</i>) **false** if walk was canceled (from callback). Undefined otherwise.
+>  * None
 > 
 > #### Description
 > Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.

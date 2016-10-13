@@ -1304,25 +1304,25 @@
                 {
                   "type": "parameter",
                   "optional": true,
-                  "name": "args",
+                  "name": "args...",
                   "types": [
                     {
                       "type": "type",
-                      "name": "Object|String|Array",
+                      "name": "Object|String|Array|Number",
                       "desc": "Arguments to check"
                     }
                   ]
                 }
               ],
               "name": "noe",
-              "desc": "Check to see if an Object, Array, or String is empty, null or undefined.\n\tA string that is nothing but whitespace is considered empty. If the Object\n\tis a Number, return true if it *isNaN* or *!isFinite*",
+              "desc": "Check to see if an Object, Array, String, or Number is empty, null or undefined.\n\tA string that is nothing but whitespace is considered empty. If the Object\n\tis a Number, return true if it *isNaN* or *!isFinite*",
               "returns": {
                 "type": "return",
                 "types": [
                   {
                     "type": "type",
                     "name": "Boolean",
-                    "desc": "True if all arguments are 'null or empty', false otherwise."
+                    "desc": "**true** if *all* arguments are 'null or empty', **false** otherwise."
                   }
                 ]
               }
@@ -1400,63 +1400,77 @@
                     {
                       "type": "type",
                       "name": "Function",
-                      "desc": "Callback to be called for every property on the object tree",
                       "visibility": "protected",
-                      "parameters": []
-                    }
-                  ]
-                },
-                {
-                  "type": "parameter",
-                  "optional": false,
-                  "name": "thisPath",
-                  "types": [
-                    {
-                      "type": "type",
-                      "name": "String",
-                      "desc": "full key path in dot notation (i.e. 'property.child.name')"
-                    }
-                  ]
-                },
-                {
-                  "type": "parameter",
-                  "optional": false,
-                  "name": "value",
-                  "types": [
-                    {
-                      "type": "type",
-                      "name": "Object",
-                      "desc": "Current property value",
-                      "visibility": "public",
-                      "properties": []
-                    }
-                  ]
-                },
-                {
-                  "type": "parameter",
-                  "optional": false,
-                  "name": "key",
-                  "types": [
-                    {
-                      "type": "type",
-                      "name": "String",
-                      "desc": "Key name of current property"
+                      "parameters": [
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "thisPath",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "String",
+                              "desc": "full key path in dot notation (i.e. 'property.child.name')"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "value",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "Object",
+                              "desc": "Current property value",
+                              "visibility": "public",
+                              "properties": []
+                            }
+                          ]
+                        },
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "key",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "String",
+                              "desc": "Key name of current property"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "parameter",
+                          "optional": false,
+                          "name": "data",
+                          "types": [
+                            {
+                              "type": "type",
+                              "name": "Object",
+                              "desc": "Current property parent object",
+                              "visibility": "public",
+                              "properties": []
+                            }
+                          ]
+                        }
+                      ],
+                      "returns": {
+                        "type": "return",
+                        "types": [
+                          {
+                            "type": "type",
+                            "name": "Boolean|undefined",
+                            "desc": "**false** if walk was canceled (from callback). Undefined otherwise."
+                          }
+                        ]
+                      }
                     }
                   ]
                 }
               ],
               "name": "walk",
-              "desc": "Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.",
-              "returns": {
-                "type": "return",
-                "types": [
-                  {
-                    "type": "type",
-                    "name": "Boolean|undefined",
-                    "desc": "**false** if walk was canceled (from callback). Undefined otherwise."
-                  }
-                ]
-              }
+              "desc": "Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted."
             },
             {
               "type": "function",
