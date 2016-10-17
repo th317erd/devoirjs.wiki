@@ -31,10 +31,10 @@
 > * (<i>Object</i>) Array of extracted properties. If the property wasn't found the array element will be 'undefined'.
 > 
 > #### Description
-> Extracts elements from an Array of Objects (not parts from a String). This is not the same as 
+> Extracts elements from an Array of Objects (not parts from a String). This is not the same as <a href="Namespace-devoir.utils#function-extract">function:devoir.utils.extract</a>
 > 
 > #### See Also
->  * 
+>  * <a href="Namespace-devoir.utils#function-extract">devoir.utils.extract</a>
 >  * <a href="Namespace-devoir.data#function-toLookup">devoir.data.toLookup</a>
 > 
 > #### Examples
@@ -189,7 +189,7 @@
 >  * **data** 
 >    * (<i>Object</i>) Object to walk
 >  * **callback** 
->    * (<i>Function</i>) <a href="Function-devoir.data.walk.callback#type-Function">&gt;&gt;&gt;</a> Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.
+>    * (<i>Function</i>) <a href="Function-devoir.data.walk.callback#type-Function">&gt;&gt;&gt;</a> Callback to be called for every property on the object tree
 > 
 > #### Return value
 > * (<i>Boolean|undefined</i>) **false** if walk was canceled (from callback). Undefined otherwise.

@@ -13,6 +13,6 @@
 > * (<i>Boolean</i>) **false** to abort walking
 > 
 > #### Description
-> Walk an object, calling a callback for each property. If callback returns **false** the walk will be aborted.
+> Callback to be called for every property on the object tree
 > 
 > 
